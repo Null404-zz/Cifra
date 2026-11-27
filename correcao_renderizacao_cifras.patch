@@ -1,0 +1,26 @@
+diff --git a/Pages.cs b/Pages.cs
+--- a/Pages.cs
++++ b/Pages.cs
+@@ -44,7 +44,12 @@ public class SongPage : ContentPage
+ {
+     readonly Song s;
+-    readonly Label sheet = new() { FontFamily = "monospace", LineBreakMode = LineBreakMode.NoWrap };
++    // Renderiza cada linha da cifra e permite que o texto se ajuste
++    // à largura disponível da tela.
++    readonly Label sheet = new()
++    {
++        FontFamily = "monospace",
++        LineBreakMode = LineBreakMode.WordWrap,
++        HorizontalOptions = LayoutOptions.Fill,
++        VerticalOptions = LayoutOptions.Start
++    };
+@@ -83,7 +88,8 @@ public class SongPage : ContentPage
+-        sv.Content = new VerticalStackLayout { Padding = new Thickness(10, 0), Children = { info, new ScrollView { Orientation = ScrollOrientation.Horizontal, Content = sheet } } };
++        // O ScrollView vertical principal já controla a rolagem da cifra.
++        // Evita o ScrollView horizontal aninhado, que prejudicava a medição
++        // da altura do Label e a exibição de todas as linhas.
++        sv.Content = new VerticalStackLayout
++        {
++            Padding = new Thickness(10, 0),
++            Children = { info, sheet }
++        };
