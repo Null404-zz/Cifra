@@ -1,0 +1,20 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: 17
+      - run: dotnet workload install maui-android
+      - run: dotnet publish CifrasApp.csproj -f net8.0-android -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: "**/*.apk"
