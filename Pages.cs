@@ -94,8 +94,11 @@ public class SongPage : ContentPage
         panel.Children.Add(sug);
         panel.Children.Add(UI.Row(UI.L("Rolagem"), autoBtn, sl));
         panel.Children.Add(UI.Row(UI.L("Letra"), UI.B("A−", () => Set(() => s.Fs = Math.Max(10, s.Fs - 1))), UI.B("A+", () => Set(() => s.Fs = Math.Min(30, s.Fs + 1))), tabBtn));
-
-        sv.Content = new VerticalStackLayout { Padding = new Thickness(10, 0), Children = { info, new ScrollView { Orientation = ScrollOrientation.Horizontal, Content = sheet } } };
+sv.Content = new VerticalStackLayout
+{
+    Padding = new Thickness(10, 0),
+    Children = { info, sheet }
+};
         sv.Scrolled += (_, e) => { if (auto && Math.Abs(e.ScrollY - last) > 3) pos = e.ScrollY; };
 
         ToolbarItems.Add(new ToolbarItem { Text = "Controles", Command = new Command(() => panel.IsVisible = !panel.IsVisible) });
