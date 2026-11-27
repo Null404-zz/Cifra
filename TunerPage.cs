@@ -17,8 +17,8 @@ public class TunerPage : ContentPage
     {
         Title = "Afinador";
         go = UI.B("Ligar microfone", Toggle); go.BackgroundColor = UI.Acc; go.TextColor = Colors.White;
-        var bar = new AbsoluteLayout { HeightRequest = 22, Margin = new Thickness(0, 16), BackgroundColor = Colors.Gray.WithAlpha(.25) };
-        AbsoluteLayout.SetLayoutFlags(marker, AbsoluteLayoutFlags.XProportional);
+        var bar = new AbsoluteLayout { HeightRequest = 22, Margin = new Thickness(0, 16), BackgroundColor = Colors.Gray.WithAlpha(.25f) };
+        AbsoluteLayout.SetLayoutFlags(marker, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.XProportional);
         AbsoluteLayout.SetLayoutBounds(marker, new Rect(.5, 0, 8, 22)); bar.Children.Add(marker);
         var row = new FlexLayout { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, JustifyContent = Microsoft.Maui.Layouts.FlexJustify.Center };
         foreach (var (n, f) in Strings) { var b = UI.B(n, () => Play(f)); chips.Add((b, f)); row.Children.Add(b); }

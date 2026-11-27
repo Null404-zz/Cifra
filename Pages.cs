@@ -79,7 +79,7 @@ public class SongPage : ContentPage
         tabBtn = UI.B("", () => Set(() => s.HideTab = !s.HideTab));
         autoBtn = UI.B("Iniciar", ToggleAuto);
         keyPick.SelectedIndexChanged += (_, _) => { if (!busy && keyPick.SelectedIndex >= 0) Set(() => s.St = keyPick.SelectedIndex); };
-        var sl = new Slider(1, 10) { WidthRequest = 160 }; sl.Value = s.Sp;
+        var sl = new Slider { Minimum = 1, Maximum = 10, WidthRequest = 160 }; sl.Value = s.Sp;
         sl.ValueChanged += (_, e) => { s.Sp = (int)Math.Round(e.NewValue); Store.Save(); };
 
         panel.Children.Add(cov);
