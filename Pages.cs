@@ -58,7 +58,13 @@ public class MainPage : ContentPage
 public class SongPage : ContentPage
 {
     readonly Song s;
-    readonly Label sheet = new() { FontFamily = "monospace", LineBreakMode = LineBreakMode.NoWrap };
+    readonly Label sheet = new()
+{
+    FontFamily = "monospace",
+    LineBreakMode = LineBreakMode.WordWrap,
+    HorizontalOptions = LayoutOptions.Fill,
+    VerticalOptions = LayoutOptions.Start
+};
     readonly Label info = new() { FontSize = 13, Margin = new Thickness(0, 6) };
     readonly ScrollView sv = new();
     readonly Picker keyPick = new() { WidthRequest = 140 };
